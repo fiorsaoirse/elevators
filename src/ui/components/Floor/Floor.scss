@@ -1,0 +1,50 @@
+.floor_container__item {
+    height: 80px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 12px 24px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &::after {
+        content: 'Call';
+        position: absolute;
+        right: 24px;
+        padding: 8px 16px;
+        background: rgba(99, 102, 241, 0.15);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 8px;
+        color: rgba(148, 163, 184, 0.6);
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:hover {
+        background: linear-gradient(90deg, 
+            transparent 0%, 
+            rgba(99, 102, 241, 0.1) 30%, 
+            rgba(99, 102, 241, 0.15) 100%);
+
+        &::after {
+            opacity: 1;
+            transform: translateX(0);
+            background: rgba(99, 102, 241, 0.25);
+            border-color: rgba(99, 102, 241, 0.5);
+            color: #e2e8f0;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+    }
+
+    &:active::after {
+        background: rgba(99, 102, 241, 0.4);
+        transform: scale(0.95);
+    }
+}
